@@ -8,7 +8,7 @@ processing and phantom power can't be changed. This project talks to the io44's 
 
 The settings and the processing are io44-control's own. Universal Control was only looked at to learn the protocol
 (what each message and field means); nothing is taken from it: not its files, not its presets, not its ways of
-turning knobs into filters. The processing is stream-mic's design (a sister project), run by the io44's DSP.
+turning knobs into filters. The processing runs on the io44's DSP.
 
 ## How it talks to the io44
 
@@ -86,7 +86,7 @@ as the io44 has them. A file from an older version (it held Universal Control's 
 
 ### Processing
 
-Mic 1 and the headset each have stream-mic's chain, with its ranges: Low Cut (40-400 Hz, 12 dB/oct), EQ (Low: shelf
+Mic 1 and the headset each have this chain: Low Cut (40-400 Hz, 12 dB/oct), EQ (Low: shelf
 at 200 Hz, Presence: bell at 3 kHz, Air: shelf at 10 kHz, +-6 dB), Gate (threshold, range, attack, hold, release,
 expander), Compressor (threshold, ratio, knee, attack, release, makeup) and Limiter (ceiling, release). The page
 draws the EQ's response with points to drag; a change sends that part only.
@@ -102,7 +102,7 @@ Mic 1. Some need filters from the computer (Doubler's low boost, Detune's low-pa
 bank); those are ours. Choosing an effect makes the io44 set it up for about a second and drop what comes meanwhile,
 so its settings are sent again a second later.
 
-The times are time constants, as in stream-mic. The io44 reads its time fields its own way, so they are converted
+The times are time constants. The io44 reads its time fields its own way, so they are converted
 with factors measured with Main Out L wired into Input 1 (compressor attack and release, the limiter's release, the
 gate's coefficients; see `io44/settings.py`); through the page's conversion, attack 10 ms measured 10.3 ms, release
 120 ms 131-136 ms, the limiter's 50 ms 32-53 ms after its fixed 25 ms pause, the gate's 200 ms about 230 ms. The
@@ -202,7 +202,7 @@ gains (slots 48-50), Main's volume (46) and the blend (47); the rest is not repo
 ## Layout
 
 - `app/` the window and the tray icon (Tauri 2), `app/build/` how it is built.
-- `io44/` the controller: `web.py` and `ui/` (the page, in stream-mic's style), `usb.py` (libusb through ctypes), `proto.py` (the messages), `device.py` (buses, sources,
+- `io44/` the controller: `web.py` and `ui/` (the page), `usb.py` (libusb through ctypes), `proto.py` (the messages), `device.py` (buses, sources,
   meters by name), `settings.py` (the settings and the messages they make), `pwconf.py` (the PipeWire configuration), `__main__.py` (the command line).
 - `tools/` how the protocol was found, on Windows with Universal Control installed: `ucctl.py` talks to
   Universal Control's background service (UCNet, TCP 49670) to change one parameter at a time, `sweep.py` does that

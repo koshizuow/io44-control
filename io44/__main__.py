@@ -33,8 +33,8 @@ Control needed).
   python3 -m io44 phones mute|unmute
   python3 -m io44 mono main|stream-a|stream-b on|off
   python3 -m io44 preset mic1|headset talk|sing
-                                              the mic's processing as stream-mic's Talk (Mic 1: directional, the
-                                              headset: omni) or Sing, and the reverb's amount (singing on, talking
+                                              the mic's processing for talking (Mic 1: directional, the
+                                              headset: omni) or singing, and the reverb's amount (singing on, talking
                                               off); the gain stays
   python3 -m io44 reverb style ambience|room|studio|club|plate|hall|theatre|arena
   python3 -m io44 reverb amount 0..1          how much of the mics goes to the reverb (0 off, 0.5 the style's own)

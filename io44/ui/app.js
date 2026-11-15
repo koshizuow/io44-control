@@ -22,7 +22,7 @@ const I18N = {
     rv_ambience: 'Ambience', rv_room: 'Room', rv_studio: 'Studio', rv_club: 'Club', rv_plate: 'Plate', rv_hall: 'Hall', rv_theatre: 'Theatre', rv_arena: 'Arena',
     rv_note: '八種風格，用 io44 reverb 能調的長度、預延遲、低切做出來。量在 50% 是該風格的建議量；0 是不送。混音裡的 Reverb 推桿決定各混音聽到多少。',
     rv_note_pub: '照這一家公開的預設數值，換算成 io44 reverb 能調的長度、預延遲、低切；亮暗、初期反射、高切做不到，所以接近但不一樣。量在 50% 是該風格的建議量。',
-    preset_lead: '一鍵套用：', preset_talk: '說話', preset_sing: '唱歌', preset_note_mic1: '說話照 stream-mic 的說話（指向），唱歌照它的唱歌；唱歌會打開 reverb、說話關掉（reverb 兩支麥共用）。增益不動，壓縮器的門檻和補償也會換成預設的值。', preset_note_headset: '說話照 stream-mic 的說話（無指向），唱歌照它的唱歌；唱歌會打開 reverb、說話關掉（reverb 兩支麥共用）。增益不動，壓縮器的門檻和補償也會換成預設的值。',
+    preset_lead: '一鍵套用：', preset_talk: '說話', preset_sing: '唱歌', preset_note_mic1: '說話用給指向型麥克風的說話設定，唱歌用唱歌設定；唱歌會打開 reverb、說話關掉（reverb 兩支麥共用）。增益不動，壓縮器的門檻和補償也會換成預設的值。', preset_note_headset: '說話用給無指向麥克風的說話設定，唱歌用唱歌設定；唱歌會打開 reverb、說話關掉（reverb 兩支麥共用）。增益不動，壓縮器的門檻和補償也會換成預設的值。',
     fam_ours: '標準', fam_y: 'Y 家', fam_d: 'D 家', fam_f: 'F 家', eq_natural: '自然', eq_demud: '去悶', eq_custom: '目前是自訂的值。',
     eq_style_note: '選一個風格當起點（會打開 EQ 和低切）；改了數值就是自訂。',
     eq_style_pub: '這一家公開的預設數值：中頻、Presence 照原本的頻率和 Q；最低、最高那段換成我們的 Low、Air 架形，所以接近但不完全一樣。',
@@ -39,7 +39,7 @@ const I18N = {
     f_lowcut: 'Low Cut', f_gate: 'Gate', f_comp: 'Compressor', f_eq: 'EQ', f_limit: 'Limiter',
     f_freq: '頻率', f_on: '開', f_expander: 'Expander', f_threshold: 'Threshold', f_range: 'Range', f_attack: 'Attack', f_hold: 'Hold', f_release: 'Release',
     f_ratio: 'Ratio', f_knee: 'Knee', f_makeup: 'Makeup', f_ceiling: 'Ceiling', f_low: 'Low (200 Hz)', f_mid: 'Mid', f_mid_f: 'Mid frequency', f_mid_q: 'Mid Q', f_pres_q: 'Presence Q', f_pres: 'Presence', f_pres_f: 'Presence frequency', f_air: 'Air (10 kHz)',
-    fat_note: '和 stream-mic 相同的處理鏈與範圍，由 io44 的 DSP 執行。點一段看細節，亮燈是開著；改一個值時只重送那一段。',
+    fat_note: '整條處理鏈由 io44 的 DSP 執行。點一段看細節，亮燈是開著；改一個值時只重送那一段。',
     f_eq_note: '拖曳圓點：Mid、Presence 左右移動頻率也上下調增益，Low、Air 上下調增益（shelf 的點在一半增益處）。滑鼠停在 Mid 或 Presence 上轉滾輪調 Q。Low Cut 是處理鏈最前面的一段，不在這張圖裡。',
     f_lc_note: '左右拖曳圓點調頻率（每八度 12 dB）。Low Cut 在處理鏈最前面，Gate 和 Compressor 之前。',
     f_bypassed: 'DSP 關：聽不到這些設定', f_dsp_on: 'DSP 開',
@@ -66,7 +66,7 @@ const I18N = {
     rv_ambience: 'Ambience', rv_room: 'Room', rv_studio: 'Studio', rv_club: 'Club', rv_plate: 'Plate', rv_hall: 'Hall', rv_theatre: 'Theatre', rv_arena: 'Arena',
     rv_note: 'Eight styles, made from what the io44’s reverb lets one set: length, pre-delay, low cut. At 50% the amount is the style’s own; 0 sends nothing. The Reverb fader in each mix sets how much that mix gets.',
     rv_note_pub: 'This maker’s published preset values, turned into what the io44’s reverb can set (length, pre-delay, low cut): its brightness, early reflections and high cut cannot be had, so close, not the same. At 50% the amount is the style’s own.',
-    preset_lead: 'One click:', preset_talk: 'Talk', preset_sing: 'Sing', preset_note_mic1: 'Talk as stream-mic’s Talk (directional), Sing as its Sing; Sing turns the reverb on, Talk off (both mics share it). The gain stays; the compressor’s threshold and makeup take the preset’s values too.', preset_note_headset: 'Talk as stream-mic’s Talk (omni), Sing as its Sing; Sing turns the reverb on, Talk off (both mics share it). The gain stays; the compressor’s threshold and makeup take the preset’s values too.',
+    preset_lead: 'One click:', preset_talk: 'Talk', preset_sing: 'Sing', preset_note_mic1: 'Talk uses the talk settings for a directional mic, Sing the singing ones; Sing turns the reverb on, Talk off (both mics share it). The gain stays; the compressor’s threshold and makeup take the preset’s values too.', preset_note_headset: 'Talk uses the talk settings for an omni mic, Sing the singing ones; Sing turns the reverb on, Talk off (both mics share it). The gain stays; the compressor’s threshold and makeup take the preset’s values too.',
     fam_ours: 'Standard', fam_y: 'Y', fam_d: 'D', fam_f: 'F', eq_natural: 'Natural', eq_demud: 'De-mud', eq_custom: 'Custom values. ',
     eq_style_note: 'A style to start from (it switches the EQ and the low cut on); changing a value makes it custom.',
     eq_style_pub: 'This maker’s published preset values: the mid and presence bells at their own frequency and Q, their lowest and highest on our Low and Air shelves, so near, not the same.',
@@ -83,7 +83,7 @@ const I18N = {
     f_lowcut: 'Low Cut', f_gate: 'Gate', f_comp: 'Compressor', f_eq: 'EQ', f_limit: 'Limiter',
     f_freq: 'Frequency', f_on: 'On', f_expander: 'Expander', f_threshold: 'Threshold', f_range: 'Range', f_attack: 'Attack', f_hold: 'Hold', f_release: 'Release',
     f_ratio: 'Ratio', f_knee: 'Knee', f_makeup: 'Makeup', f_ceiling: 'Ceiling', f_low: 'Low (200 Hz)', f_mid: 'Mid', f_mid_f: 'Mid frequency', f_mid_q: 'Mid Q', f_pres_q: 'Presence Q', f_pres: 'Presence', f_pres_f: 'Presence frequency', f_air: 'Air (10 kHz)',
-    fat_note: 'stream-mic’s processing chain and ranges, run by the io44’s DSP. Click a part for its details; a lit lamp is on. A change sends that part only.',
+    fat_note: 'The whole chain runs on the io44’s DSP. Click a part for its details; a lit lamp is on. A change sends that part only.',
     f_eq_note: 'Drag the points: Mid and Presence both ways (frequency and gain), Low and Air up and down (a shelf’s point sits at half its gain). The wheel over Mid or Presence sets its Q. The Low Cut is the chain’s first stage, not in this curve.',
     f_lc_note: 'Drag the point left or right for the frequency (12 dB per octave). The Low Cut is first in the chain, before the gate and the compressor.',
     f_bypassed: 'DSP off: none of this is heard', f_dsp_on: 'DSP on',
@@ -597,6 +597,16 @@ function build() {
   if (typeof scopeBuild === 'function') scopeBuild();      // layout B (scope.js)
   $('rates').innerHTML = [['auto', t('rate_auto')], [44100, '44.1 kHz'], [48000, '48 kHz'], [88200, '88.2 kHz'], [96000, '96 kHz']].map(([v, l]) => '<button data-v="' + v + '">' + l + '</button>').join('');
   for (const b of $('rates').children) b.onclick = () => rate(b.dataset.v, b.textContent);
+  platformParts();
+}
+
+// PipeWire's names and the sample-rate rule are Linux's: not on Windows. Called from build() as well as at start, as
+// a language switch builds the page again (it brought the PipeWire text back on Windows, user 2026-11-15)
+function platformParts() {
+  if (S.platform !== 'win32') return;
+  $('pwPart').hidden = true;
+  $('rateNote').textContent = t('rate_note_win');
+  $('rates').querySelector('[data-v="auto"]').hidden = true;  // no system rate to follow there
 }
 
 function wire(el, src) {
@@ -721,12 +731,7 @@ addEventListener('DOMContentLoaded', async function start() {
   build();
   try { S = await api('/api/state'); } catch (e) { banner(e.message); }
   render();
-  // PipeWire's names and the sample-rate rule are Linux's: not on Windows
-  if (S.platform === 'win32') {
-    $('pwPart').hidden = true;
-    $('rateNote').textContent = t('rate_note_win');
-    $('rates').querySelector('[data-v="auto"]').hidden = true;  // no system rate to follow there
-  }
+  platformParts();  // now that the platform is known
   // #fat, or #fat-comp (a part picked): a link straight to the Fat Channel
   if (location.hash.startsWith('#fat')) { const p = location.hash.split('-')[1]; if (secsOf('mic1').includes(p)) { FPICK = p; fatDetailBuild(); fatRender(); } if (!/noscroll/.test(location.search)) $('fatCard').scrollIntoView(); }
   tick();
