@@ -26,7 +26,10 @@ Control needed).
   python3 -m io44 dsp mic1|headset on|off     the mic's processing on, or bypassed
   python3 -m io44 record mic1|headset processed|dry
                                               what the computer records from the mic and the stream mixes get:
-                                              after its processing or before it
+                                              after its processing or before it (dry: the io44's
+                                              firmware adds a copy 0.33 ms late to what the computer
+                                              records, a dip at 1.5 kHz; for the dry sound use
+                                              processed with dsp off)
   python3 -m io44 pan mic1|headset|line -1..1    left .. right
   python3 -m io44 main-volume 0..100          Main's volume in % (the front knob)
   python3 -m io44 phones-volume 0..100        headphone volume in %
