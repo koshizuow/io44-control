@@ -157,6 +157,13 @@ Its output goes to `app-server.log` beside the settings.
 
     sh app/build/windows.sh     # app/target/x86_64-pc-windows-gnu/release/io44-control.exe + WebView2Loader.dll
     sh app/build/linux.sh       # app/target-u2404/release/io44-control, built in an Ubuntu 24.04 image (podman)
+    sh tools/package_win.sh     # dist/io44-control-DATE-windows.zip (below)
+    sh tools/package_linux.sh   # dist/io44-control-DATE-linux-x86_64.tar.gz: the app beside the io44 package, the
+                                # udev rule and the licenses (Python 3 and libusb from the system)
+
+CI builds both packages on every pull request and push to main and keeps them 7 days as the run's artifact
+(`io44-control-packages`); it checks that the Linux app finds its libraries and the Windows app needs no MinGW
+runtime DLL.
 
 ### On Windows
 
