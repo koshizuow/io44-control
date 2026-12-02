@@ -209,6 +209,9 @@ gains (slots 48-50), Main's volume (46) and the blend (47); the rest is not repo
   for every parameter while USBPcap records, `sweep_match.py` and `usbparse.py` match each change to the USB message
   it caused.
   The recordings they made are not included: they are one person's device.
+- `tests/` the messages without an io44: `cases.py` builds 113 settings (presets, EQ styles, every fat channel value
+  at both ends, the reverb, the voice effects, the mixes) and every message they make; `golden.json` keeps them as a
+  version checked on the device made them, `python3 -m unittest discover -s tests -t .` compares (also in CI).
 
 ## Safety
 
