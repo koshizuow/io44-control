@@ -32,7 +32,11 @@ function scopePush(m) {
   const lin = (v) => (v === undefined || v === null ? 0 : v);
   const inp = (m['mic1-chain'] || [-150])[0];
   const on = setting('dsp', 'mic1') !== false;
-  const gr = { gate: Math.min(0, lin(g.gate)), comp: Math.min(0, lin(g.comp)), limit: Math.min(0, lin(g.limit)) };
+  // the io44 reports a part's reduction even when that part or the whole DSP is off (2026-11-10: the gate read -51 dB
+  // bypassed); only what is heard is drawn
+  const heard = (k) => on && f && f[k] && !!f[k].on;
+  const gr = {};
+  for (const k of ['gate', 'comp', 'limit']) gr[k] = heard(k) ? Math.min(0, lin(g[k])) : 0;
   const makeup = on && f && f.comp.on ? +f.comp.makeup : 0;
   const out = on ? inp + gr.gate + gr.comp + makeup + gr.limit : inp;
   HIST.mic1.push({ inp, out, red: -(gr.comp + gr.limit) });

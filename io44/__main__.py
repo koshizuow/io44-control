@@ -235,11 +235,23 @@ def meter_line(m: dict) -> str:
     return "  ".join(out)
 
 
+def heard_reductions(m: dict, s: dict) -> dict:
+    """gr-mic1 as heard: the io44 reports a part's reduction even with that part or the whole DSP off (2026-11-10: the
+    gate read -51 dB bypassed), so those are shown as off"""
+    ch = s["inputs"]["mic1"]
+    gr = m.get("gr-mic1")
+    if isinstance(gr, dict):
+        m["gr-mic1"] = "off (DSP off)" if not ch.get("dsp", True) else {
+            k: (v if ch.get(k, {}).get("on", 1) else "off") for k, v in gr.items()}
+    return m
+
+
 def cmd_meters(secs: float):
+    s = load()
     with cli_open() as d:
         end = time.time() + secs
         while time.time() < end:
-            m = d.meters()
+            m = heard_reductions(d.meters(), s)
             print(meter_line(m), flush=True)
             time.sleep(0.2)
 
