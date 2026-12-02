@@ -38,7 +38,8 @@ Or from the command line:
     python3 -m io44 status                     # gains, Main volume and the blend as the io44 reports them
     python3 -m io44 gain mic1 30               # input gain in dB (Mic 1 0..60, Headset 0..30, Line In -12..+12)
     python3 -m io44 dsp mic1 off               # the mic's processing bypassed
-    python3 -m io44 record mic1 dry            # the computer and the stream mixes get Mic 1 before its processing
+    python3 -m io44 record mic1 processed      # the computer and the stream mixes get Mic 1 after its processing
+                                               # (dry: before it, but see the firmware bug below)
     python3 -m io44 pan headset -0.5           # -1 left .. 1 right
     python3 -m io44 main-volume 20             # % (the front knob); phones-volume, phones mute|unmute
     python3 -m io44 mono stream-a on
@@ -52,6 +53,15 @@ Or from the command line:
 
 Buses: `main`, `stream-a`, `stream-b`. Sources: `playback`, `virtual-a`, `virtual-b`, `mic1`, `headset`, `fx` (the
 reverb's return), `line`. Gains in dB, -145 is off.
+
+**A bug in the io44's firmware: recording Mic 1 before its processing.** With `record mic1 dry`, what the computer
+records from Mic 1 is the sound plus a copy of it 16 samples (0.33 ms at 48 kHz) later, at about 0.7 of its level
+(measured through the loopback, 2026-12-02: 0.50 and 0.35 of the sound). The two make a comb: a dip of about 8 dB at
+1.5 kHz and 4.5 kHz, a rise of 5 dB at 3 and 6 kHz, heard as a hollow, doubled sound. It is the same with the
+processing on or off; the stream mixes are not affected, and recording after the processing is flat (within 0.2 dB
+from 63 Hz to 20 kHz with the processing off). The switch is one setting the io44 is sent; the summing is in its
+firmware, so this program cannot fix it. For the mic's own sound, record it processed with the processing off:
+`record mic1 processed` and `dsp mic1 off`. The headset input and the other sample rates were not measured.
 
 The io44's reverb, measured through the loopback (2026-11-09, a sweep, the response worked out from it): the wet
 starts 24 ms after the dry by itself (the pre-delay adds to that), sparse for its first 20 ms (echo density 0.45,
