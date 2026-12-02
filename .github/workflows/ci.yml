@@ -1,0 +1,20 @@
+# What can be checked without an io44: the messages every covered setting makes, byte for byte against
+# tests/golden.json (tests/cases.py says how it is made), and that every module compiles. The device itself
+# (plugging, the sample rate, the sound) is checked by hand.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every module compiles
+        run: python3 -m compileall -q io44 tools tests
+      - name: The messages
+        run: python3 -m unittest discover -s tests -t . -v
