@@ -18,3 +18,52 @@ jobs:
         run: python3 -m compileall -q io44 tools tests
       - name: The messages
         run: python3 -m unittest discover -s tests -t . -v
+
+  # The two packages, kept 7 days as the run's artifact: the Windows zip (app/build/windows.sh, tools/package_win.sh)
+  # and the Linux tarball (tools/package_linux.sh), both built on this Ubuntu 24.04 runner (the Linux app then runs on
+  # Ubuntu 24.04-based desktops, Linux Mint 22 among them). Checked: the Linux app finds every library it needs, the
+  # Windows app needs no MinGW runtime DLL (the zip has none).
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev \
+            mingw-w64 p7zip-full zip
+          rustup target add x86_64-pc-windows-gnu
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            app/target
+            app/target-u2404
+          key: cargo-${{ hashFiles('app/Cargo.lock') }}
+      - name: The Linux app
+        run: CARGO_TARGET_DIR=app/target-u2404 cargo build --release --locked --manifest-path app/Cargo.toml
+      - name: The Windows app
+        run: sh app/build/windows.sh --locked
+      - name: The packages
+        run: |
+          CACHE="$RUNNER_TEMP/dl" sh tools/package_win.sh
+          sh tools/package_linux.sh
+      - name: Checks
+        run: |
+          set -e
+          echo "Linux app:"; ldd app/target-u2404/release/io44-control | tee "$RUNNER_TEMP/ldd.txt"
+          ! grep -q "not found" "$RUNNER_TEMP/ldd.txt"
+          echo "Windows app imports:"
+          x86_64-w64-mingw32-objdump -p app/target/x86_64-pc-windows-gnu/release/io44-control.exe \
+            | sed -n 's/.*DLL Name: //p' | sort -u | tee "$RUNNER_TEMP/dlls.txt"
+          ! grep -iE '^(libgcc|libstdc\+\+|libwinpthread)' "$RUNNER_TEMP/dlls.txt"
+          for f in dist/*.zip dist/*.tar.gz; do echo "$f $(du -h "$f" | cut -f1)"; done
+          unzip -l dist/*-windows.zip | grep -E 'io44-control.exe|WebView2Loader.dll|libusb-1.0.dll|py/python.exe|io44/__main__.py'
+          tar -tzf dist/*-linux-x86_64.tar.gz | grep -E 'io44-control/io44-control$|io44/__main__.py|udev/'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: io44-control-packages
+          path: dist/*
+          retention-days: 7
